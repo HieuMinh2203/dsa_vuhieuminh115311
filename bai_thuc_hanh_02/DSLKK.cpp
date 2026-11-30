@@ -227,6 +227,10 @@ int main(){
                     insert_Tail(&L, x);
             	break;
             case 3:
+                if(emptyList(L)) {
+                printf("Danh sach rong\n");
+                break;
+            }
                 printf("ban muon them sinh vien moi vao sau sinh vien nao (nhap ma sinh vien): ");
                 scanf("%d", &y);
                 q = L.pHead;
@@ -243,6 +247,10 @@ int main(){
                 }
             	break;
             case 4: {
+                if(emptyList(L)) {
+                printf("Danh sach rong\n");
+                break;
+            }
                 printf("Nhap ma sinh vien can xoa: ");
                 int ma;
                 scanf("%d",&ma);
@@ -250,6 +258,10 @@ int main(){
                 break;
             }
             case 5: {
+                if(emptyList(L)) {
+                printf("Danh sach rong\n");
+                break;
+            }
                 printf("Nhap ma sinh vien can tim: ");
                 int ma;
                 scanf("%d", &ma);
@@ -257,9 +269,17 @@ int main(){
                 break;
             }
             case 9: 
+                if(emptyList(L)) {
+                printf("Danh sach rong\n");
+                break;
+                }
                 processListNext(L);
                 break;    
             case 10:
+                if(emptyList(L)) {
+                printf("Danh sach rong\n");
+                break;
+                }
                 processListPrev(L);
                 break;
             case 0: 
