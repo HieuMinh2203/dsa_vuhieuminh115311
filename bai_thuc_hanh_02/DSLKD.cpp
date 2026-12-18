@@ -1,5 +1,5 @@
-#include<stdio.h>
-#include<stdlib.h>
+#include<bits/stdc++.h>
+using namespace std;
 typedef struct    {
     	char hoten[30];
     	int masv;
@@ -172,7 +172,27 @@ void Search_Ma(LList *L, int ma) {
     }
 }
 ////////////////////////////////////////////
-
+void sap_xep_tenmasv(LList L) {
+    Node *i, *j;
+    Node *minIdx;
+    for (i = L.pHead; i->link != NULL; i = i->link) {
+        minIdx = i;
+        for ( j = i->link; j != NULL; j = j->link) {
+            if (strcmp( j->infor.hoten, minIdx->infor.hoten) > 0 || (strcmp(j->infor.hoten, minIdx->infor.hoten) == 0 && j->infor.masv < minIdx->infor.masv)) 
+            {
+                minIdx = j;
+            }
+        }
+        if(minIdx != i) {
+            Data tg = minIdx->infor;
+            minIdx->infor = i->infor;
+            i->infor = tg;
+        }
+    }
+    printf("Danh sach sau khi sap xep\n");
+    processList(L);
+}
+////////////////////////////////////////////
 int main(){
     LList L;
 	int kt = 0;
@@ -187,6 +207,7 @@ int main(){
 	    printf("\n3: Them nut vao sau mot nut khac trong danh sach");
         printf("\n4: Xoa sinh vien theo ma");
         printf("\n5: Tim sinh vien theo ma");
+        printf("\n6: Sap xep danh sach theo ma va ma sinh vien");
 	    printf("\n9: Duyet ds");
 	    printf("\n0: Thoat");
 	    printf("\nMoi ban chon: ");
@@ -233,6 +254,10 @@ int main(){
                 int ma;
                 scanf("%d", &ma);
                 Search_Ma(&L, ma);
+                break;
+            }
+            case 6: {
+                sap_xep_tenmasv(L);
                 break;
             }
             case 9: 
